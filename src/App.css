@@ -1,14 +1,19 @@
 .app {
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   padding: 20px;
+  padding-bottom: 0;
 }
 
 .container {
   width: 100%;
   max-width: 800px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .header {
@@ -29,6 +34,89 @@
   font-size: 1.2rem;
   opacity: 0.95;
   font-weight: 400;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 20px;
+}
+
+/* Brand Footer */
+.brand-footer {
+  width: 100%;
+  background: white;
+  margin-top: auto;
+  padding: 20px 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.brand-footer-content {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.brand-scroll-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.brand-scroll {
+  display: flex;
+  gap: 24px;
+  animation: scroll-horizontal 30s linear infinite;
+  width: fit-content;
+}
+
+.brand-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  min-width: 120px;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 8px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.brand-icon-wrapper:hover {
+  background: #edf2f7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.brand-icon {
+  height: 40px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.brand-icon-wrapper:hover .brand-icon {
+  opacity: 1;
+}
+
+.brand-icon-fallback {
+  color: #2d3748;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
   font-family: 'Inter', sans-serif;
 }
 

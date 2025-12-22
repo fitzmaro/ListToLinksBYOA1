@@ -48,6 +48,7 @@ function App() {
   const [selectedStore, setSelectedStore] = useState<Store | null>(null)
   const [groceryList, setGroceryList] = useState('')
   const [formattedLinks, setFormattedLinks] = useState<Array<{ item: string; url: string }>>([])
+  const [failedIcons, setFailedIcons] = useState<Set<string>>(new Set())
 
   const handleStoreSelect = (storeName: string) => {
     const store = stores.find(s => s.name === storeName)
@@ -95,7 +96,7 @@ function App() {
     <div className="app">
       <div className="container">
         <header className="header">
-          <h1>🛒 Grocery List Formatter</h1>
+          <h1>🛒 List To Links</h1>
           <p className="subtitle">Transform your grocery list into clickable shopping links</p>
         </header>
 
@@ -190,6 +191,54 @@ function App() {
           )}
         </div>
       </div>
+
+      {/* Scrolling Brand Footer */}
+      <footer className="brand-footer">
+        <div className="brand-footer-content">
+          <div className="brand-scroll-container">
+            <div className="brand-scroll">
+              {/* Render stores twice for seamless loop */}
+              {[...stores, ...stores].map((store, index) => {
+                const iconFailed = failedIcons.has(store.name)
+                // Get base filename without extension
+                const baseName = store.name
+                  .toLowerCase()
+                  .replace(/'/g, '')
+                  .replace(/\s+/g, '-')
+                  .replace(/[^a-z0-9-]/g, '')
+                // Try PNG first, then SVG
+                const pngPath = `/store-icons/${baseName}.png`
+                const svgPath = `/store-icons/${baseName}.svg`
+                
+                return (
+                  <div key={`${store.name}-${index}`} className="brand-icon-wrapper">
+                    {!iconFailed ? (
+                      <img
+                        src={pngPath}
+                        alt={store.name}
+                        className="brand-icon"
+                        onError={(e) => {
+                          // Try SVG if PNG fails
+                          if (e.currentTarget.src.endsWith('.png')) {
+                            e.currentTarget.src = svgPath
+                            e.currentTarget.onerror = () => {
+                              setFailedIcons(prev => new Set(prev).add(store.name))
+                            }
+                          } else {
+                            setFailedIcons(prev => new Set(prev).add(store.name))
+                          }
+                        }}
+                      />
+                    ) : (
+                      <span className="brand-icon-fallback">{store.name}</span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
