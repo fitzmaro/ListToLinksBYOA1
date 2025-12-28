@@ -1,4 +1,4 @@
-# Store Icons Directory
+I # Store Icons Directory
 
 This directory contains the PNG icon files for all compatible grocery stores.
 

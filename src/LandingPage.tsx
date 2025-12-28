@@ -26,12 +26,21 @@ const stores: Store[] = [
 
 function LandingPage() {
   const [failedIcons, setFailedIcons] = useState<Set<string>>(new Set())
-  const [showApp, setShowApp] = useState(false)
+
+  // Polar.sh checkout links
+  const POLAR_CHECKOUT_MONTHLY = import.meta.env.VITE_POLAR_CHECKOUT_MONTHLY || 'https://buy.polar.sh/polar_cl_bflStAKEMBvq8MjlwHqF9uErj3dcn0kI64UT526U2ru'
+  const POLAR_CHECKOUT_YEARLY = import.meta.env.VITE_POLAR_CHECKOUT_YEARLY || 'https://buy.polar.sh/polar_cl_fMSVRAeO2wkY6tW3ejVBjiUIOAX1dnsPkdHf04AVNMr'
 
   const scrollToDemo = () => {
-    const demoSection = document.getElementById('demo-section')
-    demoSection?.scrollIntoView({ behavior: 'smooth' })
-    setShowApp(true)
+    // Redirect to the full app page instead of embedding
+    window.location.href = '/?app=true'
+  }
+
+  const handlePolarCheckout = (plan: 'monthly' | 'yearly') => {
+    const checkoutUrl = plan === 'monthly' ? POLAR_CHECKOUT_MONTHLY : POLAR_CHECKOUT_YEARLY
+    
+    // Redirect to Polar.sh checkout
+    window.location.href = checkoutUrl
   }
 
   return (
@@ -165,7 +174,7 @@ function LandingPage() {
           <div className="benefit-card">
             <div className="benefit-icon">📸</div>
             <h3>Screenshot & Go</h3>
-            <p>Snap a photo of your handwritten list or recipe screenshot. We'll handle the rest.</p>
+            <p>Snap a photo of your handwritten list or screenshot recipe ingredients. We'll extract everything automatically.</p>
           </div>
           <div className="benefit-card">
             <div className="benefit-icon">🏪</div>
@@ -187,7 +196,7 @@ function LandingPage() {
           <div className="step-card">
             <div className="step-number">2</div>
             <h3>Add Your List</h3>
-            <p>Copy/paste from Notes, upload a screenshot, or snap a photo of your handwritten list.</p>
+            <p>Copy/paste from Notes, upload a screenshot, snap a photo, or screenshot recipe ingredients.</p>
           </div>
           <div className="step-card">
             <div className="step-number">3</div>
@@ -203,24 +212,65 @@ function LandingPage() {
           <h2 className="section-heading">Try It Right Now</h2>
           <p className="demo-subtitle">See the magic happen in real-time</p>
           
-          {showApp && (
-            <div className="app-embed">
-              <div className="app-card">
-                <iframe 
-                  src="/?app=true" 
-                  title="List To Links App"
-                  className="app-iframe"
-                />
+          <button className="demo-cta" onClick={scrollToDemo}>
+            Launch The Tool →
+          </button>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="pricing-section" id="pricing">
+        <h2 className="section-heading">Simple Pricing</h2>
+        <p className="pricing-subtitle">Choose the plan that works for you</p>
+        <div className="pricing-grid">
+          <div className="pricing-card">
+            <div className="pricing-header">
+              <h3 className="pricing-name">Monthly</h3>
+              <div className="pricing-price">
+                <span className="price-amount">$3</span>
+                <span className="price-period">/month</span>
               </div>
             </div>
-          )}
-          
-          {!showApp && (
-            <button className="demo-cta" onClick={scrollToDemo}>
-              Launch The Tool →
+            <ul className="pricing-features">
+              <li>✓ Unlimited grocery list conversions</li>
+              <li>✓ All store integrations</li>
+              <li>✓ Photo & screenshot uploads</li>
+              <li>✓ Priority support</li>
+            </ul>
+            <button 
+              className="pricing-cta"
+              onClick={() => handlePolarCheckout('monthly')}
+            >
+              Start Monthly Plan
             </button>
-          )}
+          </div>
+
+          <div className="pricing-card featured">
+            <div className="pricing-badge">Best Value</div>
+            <div className="pricing-header">
+              <h3 className="pricing-name">Yearly</h3>
+              <div className="pricing-price">
+                <span className="price-amount">$30</span>
+                <span className="price-period">/year</span>
+              </div>
+              <p className="pricing-savings">Save $6 per year</p>
+            </div>
+            <ul className="pricing-features">
+              <li>✓ Unlimited grocery list conversions</li>
+              <li>✓ All store integrations</li>
+              <li>✓ Photo & screenshot uploads</li>
+              <li>✓ Priority support</li>
+              <li>✓ Early access to new features</li>
+            </ul>
+            <button 
+              className="pricing-cta featured-cta"
+              onClick={() => handlePolarCheckout('yearly')}
+            >
+              Start Yearly Plan
+            </button>
+          </div>
         </div>
+        <p className="pricing-note">All plans include a 7-day free trial. Cancel anytime.</p>
       </section>
 
       {/* FAQ Section */}
@@ -228,16 +278,16 @@ function LandingPage() {
         <h2 className="section-heading">Common Questions</h2>
         <div className="faq-grid">
           <div className="faq-item">
-            <h3>Is this really free?</h3>
-            <p>Yes! 100% free, no credit card required, no hidden fees.</p>
+            <h3>How much does it cost?</h3>
+            <p>Just $3/month or $30/year. We offer a 7-day free trial so you can try it risk-free. Cancel anytime.</p>
           </div>
           <div className="faq-item">
             <h3>Which stores work with this?</h3>
             <p><strong>Any store on Instacart, Walmart, or Amazon Fresh.</strong> That includes Costco, Kroger, Publix, Safeway, ALDI, Wegmans, and thousands more - basically every major grocery store in America.</p>
           </div>
           <div className="faq-item">
-            <h3>Can I upload photos?</h3>
-            <p>Absolutely! Upload screenshots, photos of recipes, or handwritten grocery lists.</p>
+            <h3>Can I upload photos or screenshots?</h3>
+            <p>Absolutely! Upload screenshots of recipe ingredients, photos of handwritten grocery lists, or take a picture directly from your phone. Our AI will extract all the items automatically.</p>
           </div>
           <div className="faq-item">
             <h3>Does it work on mobile?</h3>

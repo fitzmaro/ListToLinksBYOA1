@@ -4,6 +4,7 @@
   flex-direction: column;
   padding: 20px;
   padding-bottom: 0;
+  background: linear-gradient(135deg, #0aad05 0%, #08a004 100%);
 }
 
 .container {
@@ -215,9 +216,49 @@
   box-shadow: 0 0 0 3px rgba(10, 173, 5, 0.1);
 }
 
+.item-limit-notice {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+}
+
+.limit-text {
+  font-size: 0.875rem;
+  color: #856404;
+  margin: 0;
+  line-height: 1.5;
+  font-family: 'Inter', sans-serif;
+}
+
+.limit-text strong {
+  font-weight: 600;
+  color: #856404;
+}
+
+.upgrade-link {
+  color: #0aad05;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color 0.2s;
+}
+
+.upgrade-link:hover {
+  color: #099204;
+  text-decoration: underline;
+}
+
 .upload-section {
   margin-top: 16px;
   margin-bottom: 20px;
+}
+
+.upload-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .file-input {
@@ -227,6 +268,8 @@
 .upload-label {
   display: inline-block;
   cursor: pointer;
+  flex: 1;
+  min-width: 140px;
 }
 
 .upload-button {
@@ -238,6 +281,10 @@
   color: #4a5568;
   font-size: 0.9rem;
   transition: all 0.2s;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
 }
 
 .upload-button:hover {
@@ -245,6 +292,20 @@
   border-color: var(--instacart-green);
   color: var(--instacart-green);
 }
+
+.camera-button {
+  border: 2px solid var(--instacart-green);
+  background: white;
+  color: var(--instacart-green);
+  font-weight: 500;
+}
+
+.camera-button:hover {
+  background: var(--instacart-green);
+  color: white;
+  border-color: var(--instacart-green);
+}
+
 
 .button {
   padding: 14px 28px;

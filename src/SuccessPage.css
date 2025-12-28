@@ -1,0 +1,148 @@
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0aad05 0%, #08a004 100%);
+  padding: 24px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.success-container {
+  background: white;
+  border-radius: 16px;
+  padding: 60px 40px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.success-icon {
+  font-size: 4rem;
+  margin-bottom: 24px;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.success-icon.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.success-icon.error {
+  font-size: 3rem;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.success-container h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: #1a202c;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.success-message {
+  font-size: 1.125rem;
+  color: #4a5568;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+}
+
+.checkout-info {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 32px;
+}
+
+.checkout-id {
+  font-size: 0.875rem;
+  color: #718096;
+  margin: 0;
+}
+
+.checkout-id code {
+  background: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  color: #2d3748;
+  font-size: 0.8125rem;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.success-button {
+  background: #0aad05;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition: all 0.3s;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 12px rgba(10, 173, 5, 0.3);
+}
+
+.success-button:hover {
+  background: #099204;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(10, 173, 5, 0.4);
+}
+
+.success-link {
+  color: #0aad05;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: color 0.2s;
+}
+
+.success-link:hover {
+  color: #099204;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .success-container {
+    padding: 40px 24px;
+  }
+
+  .success-container h1 {
+    font-size: 2rem;
+  }
+
+  .success-icon {
+    font-size: 3rem;
+  }
+}
+
