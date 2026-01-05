@@ -4,7 +4,7 @@
   flex-direction: column;
   padding: 20px;
   padding-bottom: 0;
-  background: linear-gradient(135deg, #0aad05 0%, #08a004 100%);
+  background: var(--color-bg-primary);
 }
 
 .container {

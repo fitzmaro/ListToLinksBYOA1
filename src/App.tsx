@@ -126,6 +126,14 @@ function App() {
     }
 
     setFormattedLinks(items)
+    
+    // Scroll to results after a brief delay to ensure DOM update
+    setTimeout(() => {
+      const resultsSection = document.getElementById('results-section')
+      if (resultsSection) {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }, 100)
   }
 
   const processImageFile = async (file: File) => {
@@ -370,7 +378,7 @@ function App() {
           )}
 
           {formattedLinks.length > 0 && (
-            <div className="section results-section">
+            <div id="results-section" className="section results-section">
               <h2 className="results-title">
                 Here's your grocery list in link formats for shopping at {selectedStore?.name}
               </h2>

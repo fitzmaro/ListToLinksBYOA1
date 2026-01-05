@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './LandingPage.css'
 
 interface Store {
@@ -25,8 +24,6 @@ const stores: Store[] = [
 ]
 
 function LandingPage() {
-  const [failedIcons, setFailedIcons] = useState<Set<string>>(new Set())
-
   // Polar.sh checkout links
   const POLAR_CHECKOUT_MONTHLY = import.meta.env.VITE_POLAR_CHECKOUT_MONTHLY || 'https://buy.polar.sh/polar_cl_bflStAKEMBvq8MjlwHqF9uErj3dcn0kI64UT526U2ru'
   const POLAR_CHECKOUT_YEARLY = import.meta.env.VITE_POLAR_CHECKOUT_YEARLY || 'https://buy.polar.sh/polar_cl_fMSVRAeO2wkY6tW3ejVBjiUIOAX1dnsPkdHf04AVNMr'
@@ -45,275 +42,282 @@ function LandingPage() {
 
   return (
     <div className="landing-page">
-      {/* Navbar */}
-      <nav className="navbar">
-        <div className="nav-container">
-          <div className="nav-logo">🛒 List To Links</div>
-          <div className="nav-links">
+      {/* Header */}
+      <header className="header">
+        <div className="header-content">
+          <div className="logo">
+            <span className="logo-icon">🛒</span>
+            <span className="logo-text">List<span>To</span>Links</span>
+          </div>
+          <nav className="nav">
             <a href="#how-it-works">How It Works</a>
-            <a href="#benefits">Benefits</a>
-            <button className="nav-cta" onClick={scrollToDemo}>Try It Free</button>
-          </div>
+            <a href="#pricing">Pricing</a>
+            <button className="btn btn-primary btn-sm" onClick={scrollToDemo}>
+              Try It Free
+            </button>
+          </nav>
         </div>
-      </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-heading">
-            Stop Typing Your Grocery List Item by Item
-          </h1>
-          <p className="hero-subheading">
-            Copy, paste, or snap a photo. Get instant clickable shopping links for <strong>any store on Instacart, Walmart, or Amazon Fresh</strong>. 
-            Save 10+ minutes every grocery run.
-          </p>
-          <button className="hero-cta" onClick={scrollToDemo}>
-            Transform My List Now →
-          </button>
-          
-          {/* Social Proof */}
-          <div className="social-proof">
-            <div className="proof-item">⚡ Works in 3 seconds</div>
-            <div className="proof-item">📱 Mobile-friendly</div>
-            <div className="proof-item">🆓 100% Free</div>
-          </div>
-        </div>
-
-        {/* Demo Video Placeholder */}
-        <div className="hero-demo">
-          <div className="demo-video">
-            <div className="play-button" onClick={scrollToDemo}>▶</div>
-            <p className="demo-text">Watch how it works (30 sec)</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Scrolling Brand Ribbon */}
-      <section className="brand-ribbon-section">
-        <div className="brand-ribbon-header">
-          <p className="ribbon-text">Works with <strong>any store on Instacart, Walmart, or Amazon Fresh</strong></p>
-        </div>
-        <div className="brand-ribbon-content">
-          <div className="brand-scroll-container">
-            <div className="brand-scroll">
-              {[...stores, ...stores].map((store, index) => {
-                const iconFailed = failedIcons.has(store.name)
-                const baseName = store.name
-                  .toLowerCase()
-                  .replace(/'/g, '')
-                  .replace(/\s+/g, '-')
-                  .replace(/[^a-z0-9-]/g, '')
-                const pngPath = `/store-icons/${baseName}.png`
-                const svgPath = `/store-icons/${baseName}.svg`
-                
-                return (
-                  <div key={`${store.name}-${index}`} className="brand-icon-wrapper">
-                    {!iconFailed ? (
-                      <img
-                        src={pngPath}
-                        alt={store.name}
-                        className="brand-icon"
-                        onError={(e) => {
-                          if (e.currentTarget.src.endsWith('.png')) {
-                            e.currentTarget.src = svgPath
-                            e.currentTarget.onerror = () => {
-                              setFailedIcons(prev => new Set(prev).add(store.name))
-                            }
-                          } else {
-                            setFailedIcons(prev => new Set(prev).add(store.name))
-                          }
-                        }}
-                      />
-                    ) : (
-                      <span className="brand-icon-fallback">{store.name}</span>
-                    )}
-                  </div>
-                )
-              })}
+      <main className="main">
+        {/* Hero Section */}
+        <section className="hero">
+          <div className="hero-content">
+            <h1>
+              Stop Searching.<br />
+              <span className="text-gradient">Start Shopping.</span>
+            </h1>
+            <p className="hero-subtitle">
+              Stop typing in every damn item. Turn your grocery list into clickable shopping links in seconds.
+              Works with Instacart, Amazon Fresh, and 14+ stores.
+            </p>
+            <div className="hero-cta">
+              <button className="btn btn-primary btn-lg" onClick={scrollToDemo}>
+                Try It Free
+              </button>
+              <span className="hero-note">No sign-up required</span>
+            </div>
+            <div className="hero-stat">
+              <span className="stat-number">10+</span>
+              <span className="stat-label">minutes saved per order</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Old Way vs New Way */}
-      <section className="comparison-section">
-        <h2 className="section-heading">There's a Better Way to Shop Online</h2>
-        <div className="comparison-grid">
-          <div className="comparison-card old-way">
-            <div className="comparison-icon">😫</div>
-            <h3>The Old Way</h3>
-            <p className="comparison-subheading">Wasting precious time</p>
-            <ul className="comparison-list">
-              <li>Type each item manually</li>
-              <li>Search for every single product</li>
-              <li>Takes 10-15 minutes per order</li>
-            </ul>
+        {/* Store Ribbon */}
+        <section className="store-ribbon">
+          <p className="ribbon-label">Works with your favorite stores</p>
+          <div className="ribbon-track">
+            <div className="ribbon-content">
+              {[...stores, ...stores].map((store, index) => (
+                <span key={index} className="store-badge">
+                  {store.name}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="comparison-card new-way">
-            <div className="comparison-icon">✨</div>
-            <h3>The New Way</h3>
-            <p className="comparison-subheading">Done in seconds</p>
-            <ul className="comparison-list">
-              <li>Copy/paste your entire list</li>
-              <li>Instant clickable links</li>
-              <li>Done in under 30 seconds</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Benefits Section */}
-      <section className="benefits-section" id="benefits">
-        <h2 className="section-heading">Why People Love This</h2>
-        <div className="benefits-grid">
-          <div className="benefit-card">
-            <div className="benefit-icon">⚡</div>
-            <h3>Lightning Fast</h3>
-            <p>Turn your grocery list into shopping links in seconds. No more typing item by item.</p>
-          </div>
-          <div className="benefit-card">
-            <div className="benefit-icon">📸</div>
-            <h3>Screenshot & Go</h3>
-            <p>Snap a photo of your handwritten list or screenshot recipe ingredients. We'll extract everything automatically.</p>
-          </div>
-          <div className="benefit-card">
-            <div className="benefit-icon">🏪</div>
-            <h3>Works Everywhere</h3>
-            <p><strong>Any store on Instacart, Walmart, or Amazon Fresh.</strong> That's thousands of stores at your fingertips.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="how-it-works-section" id="how-it-works">
-        <h2 className="section-heading">3 Simple Steps</h2>
-        <div className="steps-grid">
-          <div className="step-card">
-            <div className="step-number">1</div>
-            <h3>Choose Your Store</h3>
-            <p>Pick <strong>any store on Instacart, Walmart, or Amazon Fresh</strong> - that's thousands of grocery stores nationwide.</p>
-          </div>
-          <div className="step-card">
-            <div className="step-number">2</div>
-            <h3>Add Your List</h3>
-            <p>Copy/paste from Notes, upload a screenshot, snap a photo, or screenshot recipe ingredients.</p>
-          </div>
-          <div className="step-card">
-            <div className="step-number">3</div>
-            <h3>Click & Shop</h3>
-            <p>Get instant clickable links. Open all at once or click individually. Start shopping!</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Demo Section */}
-      <section className="demo-section" id="demo-section">
-        <div className="demo-container">
-          <h2 className="section-heading">Try It Right Now</h2>
-          <p className="demo-subtitle">See the magic happen in real-time</p>
-          
-          <button className="demo-cta" onClick={scrollToDemo}>
-            Launch The Tool →
-          </button>
-        </div>
-      </section>
-
-      {/* Pricing Section */}
-      <section className="pricing-section" id="pricing">
-        <h2 className="section-heading">Simple Pricing</h2>
-        <p className="pricing-subtitle">Choose the plan that works for you</p>
-        <div className="pricing-grid">
-          <div className="pricing-card">
-            <div className="pricing-header">
-              <h3 className="pricing-name">Monthly</h3>
-              <div className="pricing-price">
-                <span className="price-amount">$3</span>
-                <span className="price-period">/month</span>
+        {/* Old Way vs New Way */}
+        <section className="comparison">
+          <div className="comparison-content">
+            <div className="comparison-card old-way">
+              <div className="comparison-header">
+                <span className="comparison-icon">😫</span>
+                <h3>The Old Way</h3>
+              </div>
+              <ul className="comparison-list">
+                <li>Open grocery delivery app</li>
+                <li>Search for "milk"</li>
+                <li>Add to cart</li>
+                <li>Search for "eggs"</li>
+                <li>Add to cart</li>
+                <li>Repeat 20 more times...</li>
+              </ul>
+              <div className="comparison-time">
+                <span className="time-value">15+ min</span>
+                <span className="time-label">per order</span>
               </div>
             </div>
-            <ul className="pricing-features">
-              <li>✓ Unlimited grocery list conversions</li>
-              <li>✓ All store integrations</li>
-              <li>✓ Photo & screenshot uploads</li>
-              <li>✓ Priority support</li>
-            </ul>
-            <button 
-              className="pricing-cta"
-              onClick={() => handlePolarCheckout('monthly')}
-            >
-              Start Monthly Plan
-            </button>
-          </div>
 
-          <div className="pricing-card featured">
-            <div className="pricing-badge">Best Value</div>
-            <div className="pricing-header">
-              <h3 className="pricing-name">Yearly</h3>
-              <div className="pricing-price">
-                <span className="price-amount">$30</span>
-                <span className="price-period">/year</span>
-              </div>
-              <p className="pricing-savings">Save $6 per year</p>
+            <div className="comparison-divider">
+              <span>VS</span>
             </div>
-            <ul className="pricing-features">
-              <li>✓ Unlimited grocery list conversions</li>
-              <li>✓ All store integrations</li>
-              <li>✓ Photo & screenshot uploads</li>
-              <li>✓ Priority support</li>
-              <li>✓ Early access to new features</li>
-            </ul>
-            <button 
-              className="pricing-cta featured-cta"
-              onClick={() => handlePolarCheckout('yearly')}
-            >
-              Start Yearly Plan
+
+            <div className="comparison-card new-way">
+              <div className="comparison-header">
+                <span className="comparison-icon">🚀</span>
+                <h3>The New Way</h3>
+              </div>
+              <ul className="comparison-list">
+                <li>Paste or upload screenshot of your grocery list</li>
+                <li>Click "Format List"</li>
+                <li>Get links to search for each item instantly</li>
+                <li>Done!</li>
+              </ul>
+              <div className="comparison-time">
+                <span className="time-value highlight">30 sec</span>
+                <span className="time-label">per order</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Benefits Section */}
+        <section className="benefits">
+          <h2>Why You'll Love It</h2>
+          <div className="benefits-grid">
+            <div className="benefit-card">
+              <span className="benefit-icon">⚡</span>
+              <h3>Instant Links</h3>
+              <p>Paste your list, get clickable shopping links in seconds. No more searching item by item.</p>
+            </div>
+            <div className="benefit-card">
+              <span className="benefit-icon">📷</span>
+              <h3>Photo Import</h3>
+              <p>Take a photo of any grocery list or recipe. We'll extract the items automatically.</p>
+            </div>
+            <div className="benefit-card">
+              <span className="benefit-icon">🏪</span>
+              <h3>14+ Stores</h3>
+              <p>Works with Costco, Walmart, Kroger, Publix, and more via Instacart. Plus Amazon Fresh.</p>
+            </div>
+            <div className="benefit-card">
+              <span className="benefit-icon">📱</span>
+              <h3>Works Everywhere</h3>
+              <p>Use it on your phone, tablet, or computer. No app to download.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section id="how-it-works" className="how-it-works">
+          <h2>How It Works</h2>
+          <div className="steps">
+            <div className="step">
+              <div className="step-number">1</div>
+              <h3>Choose Your Store</h3>
+              <p>Select from 14+ supported stores including Costco, Walmart, Kroger, and more.</p>
+            </div>
+            <div className="step-arrow">→</div>
+            <div className="step">
+              <div className="step-number">2</div>
+              <h3>Paste Your List</h3>
+              <p>Type or paste your grocery items, one per line. Or upload a photo of your list.</p>
+            </div>
+            <div className="step-arrow">→</div>
+            <div className="step">
+              <div className="step-number">3</div>
+              <h3>Get Your Links</h3>
+              <p>Click "Format List" and get clickable links. Open them all at once or one by one.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Tool Section */}
+        <section id="tool" className="tool-wrapper">
+          <div className="tool-section">
+            <div className="tool-header">
+              <h2>Try It Now</h2>
+              <p>Click the button below to launch the full tool</p>
+            </div>
+
+            <button className="btn btn-primary btn-block" onClick={scrollToDemo}>
+              Launch The Tool →
             </button>
           </div>
-        </div>
-        <p className="pricing-note">All plans include a 7-day free trial. Cancel anytime.</p>
-      </section>
+        </section>
 
-      {/* FAQ Section */}
-      <section className="faq-section">
-        <h2 className="section-heading">Common Questions</h2>
-        <div className="faq-grid">
-          <div className="faq-item">
-            <h3>How much does it cost?</h3>
-            <p>Just $3/month or $30/year. We offer a 7-day free trial so you can try it risk-free. Cancel anytime.</p>
-          </div>
-          <div className="faq-item">
-            <h3>Which stores work with this?</h3>
-            <p><strong>Any store on Instacart, Walmart, or Amazon Fresh.</strong> That includes Costco, Kroger, Publix, Safeway, ALDI, Wegmans, and thousands more - basically every major grocery store in America.</p>
-          </div>
-          <div className="faq-item">
-            <h3>Can I upload photos or screenshots?</h3>
-            <p>Absolutely! Upload screenshots of recipe ingredients, photos of handwritten grocery lists, or take a picture directly from your phone. Our AI will extract all the items automatically.</p>
-          </div>
-          <div className="faq-item">
-            <h3>Does it work on mobile?</h3>
-            <p>Yes! Works perfectly on iPhone, Android, tablets, and desktop.</p>
-          </div>
-        </div>
-      </section>
+        {/* Pricing Section */}
+        <section id="pricing" className="pricing">
+          <h2>Simple Pricing</h2>
+          <p className="pricing-subtitle">Start free. Upgrade when you need more.</p>
 
-      {/* Final CTA */}
-      <section className="final-cta-section">
-        <h2 className="cta-heading">Ready to Save Time on Every Grocery Run?</h2>
-        <p className="cta-subheading">Join thousands who've stopped typing their grocery lists manually</p>
-        <button className="final-cta-button" onClick={scrollToDemo}>
-          Get Started Free →
-        </button>
-      </section>
+          <div className="pricing-cards">
+            <div className="pricing-card">
+              <div className="pricing-header">
+                <h3>Free</h3>
+                <div className="price">
+                  <span className="price-amount">$0</span>
+                  <span className="price-period">forever</span>
+                </div>
+              </div>
+              <ul className="pricing-features">
+                <li>5 items per list</li>
+                <li>All 14+ stores</li>
+                <li>Text input</li>
+                <li>Photo import</li>
+              </ul>
+              <button className="btn btn-secondary btn-block" onClick={scrollToDemo}>
+                Get Started
+              </button>
+            </div>
+
+            <div className="pricing-card featured">
+              <div className="pricing-badge">Best Value</div>
+              <div className="pricing-header">
+                <h3>Unlimited</h3>
+                <div className="price">
+                  <span className="price-amount">$3</span>
+                  <span className="price-period">/month</span>
+                </div>
+              </div>
+              <ul className="pricing-features">
+                <li>Unlimited items per list</li>
+                <li>All 14+ stores</li>
+                <li>Text input</li>
+                <li>Photo import</li>
+                <li>Priority support</li>
+              </ul>
+              <button 
+                className="btn btn-primary btn-block"
+                onClick={() => handlePolarCheckout('monthly')}
+              >
+                Subscribe Monthly
+              </button>
+              <a 
+                href="#" 
+                className="yearly-link"
+                onClick={(e) => {
+                  e.preventDefault()
+                  handlePolarCheckout('yearly')
+                }}
+              >
+                Or $30/year (save $6)
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="faq">
+          <h2>Questions? We've Got Answers</h2>
+          <div className="faq-list">
+            <details className="faq-item">
+              <summary>How does this work?</summary>
+              <p>Simply paste your grocery list (one item per line) and select your store. We generate direct search links for each item. When you click a link, it opens the store's website with that item pre-searched, so you can quickly add it to your cart.</p>
+            </details>
+
+            <details className="faq-item">
+              <summary>Which stores are supported?</summary>
+              <p>We support Amazon Fresh directly, plus 14+ stores through Instacart including Costco, Walmart, ALDI, Kroger, Publix, Safeway, Albertsons, Sam's Club, Sprouts, Food Lion, H-E-B, Wegmans, and Market Basket.</p>
+            </details>
+
+            <details className="faq-item">
+              <summary>Can I use photos of grocery lists?</summary>
+              <p>Yes! You can upload a photo of a handwritten grocery list, a recipe, or a screenshot. Our AI will automatically extract the grocery items and add them to your list.</p>
+            </details>
+
+            <details className="faq-item">
+              <summary>Is there a limit on the free version?</summary>
+              <p>The free version lets you process up to 5 items per list. For unlimited items, you can upgrade to our paid plan for just $3/month or $30/year.</p>
+            </details>
+
+            <details className="faq-item">
+              <summary>Do I need to create an account?</summary>
+              <p>No account needed! Just paste your list and go. If you upgrade to unlimited, you'll manage your subscription through Polar, but the tool itself requires no login.</p>
+            </details>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="final-cta">
+          <h2>Ready to Save Time?</h2>
+          <p>Stop searching for groceries one by one. Start shopping smarter.</p>
+          <button className="btn btn-primary btn-lg" onClick={scrollToDemo}>
+            Try It Free Now
+          </button>
+        </section>
+      </main>
 
       {/* Footer */}
       <footer className="footer">
         <div className="footer-content">
-          <p className="footer-text">© 2024 List To Links. Made with ❤️ for busy people.</p>
-          <div className="footer-links">
-            <a href="#privacy">Privacy</a>
-            <a href="#terms">Terms</a>
-            <a href="#contact">Contact</a>
+          <div className="footer-brand">
+            <span className="logo-icon">🛒</span>
+            <span>ListToLinks</span>
           </div>
+          <p className="footer-tagline">Save time on every grocery order.</p>
         </div>
       </footer>
     </div>
@@ -321,4 +325,3 @@ function LandingPage() {
 }
 
 export default LandingPage
-
